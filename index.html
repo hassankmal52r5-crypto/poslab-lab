@@ -23,6 +23,7 @@ function reload(){fetch(API+"/admin/list",{headers:h}).then(function(r){return r
 d.querySelector("#plc").onclick=function(){d.remove()};
 d.querySelector("#pln").onclick=function(){var q=prompt("How many devices can use this code? (1-20) | كام جهاز يفتحوا بالكود؟","2");if(q===null)return;var mx=parseInt(q);if(!(mx>=1&&mx<=20)){alert("Enter a number from 1 to 20");return}post("/admin/new",{label:d.querySelector("#pll").value,max:mx},h).then(function(r){if(r.code){prompt("New code (send it to the person):",r.code)}reload()})};
 d.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){if(confirm("Cancel "+b.dataset.r+"?"))post("/admin/revoke",{code:b.dataset.r},h).then(reload)}})}
+var tt=[];document.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest("#title");if(!t)return;var n=Date.now();tt=tt.filter(function(x){return n-x<4000});tt.push(n);if(tt.length>=5){tt=[];admin(null)}},true);
 window.__plLock=function(){try{localStorage.removeItem(KG)}catch(_){}show()};
 var ok=false,code=null;try{code=localStorage.getItem(KG);ok=!!code}catch(_){}
 if(!ok){if(document.body)show();else document.addEventListener("DOMContentLoaded",function(){show()});show()}
