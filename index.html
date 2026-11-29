@@ -4483,11 +4483,11 @@ void main() {
  vWPos=(modelMatrix*vec4(transformed,1.0)).xyz;`),Y.fragmentShader=`uniform float uSel; uniform vec3 uHi; uniform float uF; uniform vec3 uFC,uFU,uFV,uFW; uniform vec2 uFH; uniform float uFG; uniform float uT; varying float vReg; varying vec3 vWPos; varying vec3 vWN;
 `+Y.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
           float selm = (uSel>-0.5 && abs(vReg-uSel)<0.5)?1.0:0.0;
-          diffuseColor.rgb = mix(diffuseColor.rgb, uHi, selm*0.62);`).replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>
+          diffuseColor.rgb = diffuseColor.rgb;`).replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>
           {
             float nv = clamp(dot(normalize(normal), normalize(vViewPosition)),0.0,1.0);
             totalEmissiveRadiance += vec3(0.20,0.05,0.03)*pow(1.0-nv,2.0)*0.55;
-            totalEmissiveRadiance += uHi*selm*0.22*(0.6+0.4*sin(uT*3.0));
+            totalEmissiveRadiance += vec3(0.10)*selm*(0.6+0.4*sin(uT*3.0));
             if(uF>0.5){
               vec3 rel = vWPos-uFC;
               float pu = dot(rel,uFU), pv = dot(rel,uFV);
@@ -4768,6 +4768,10 @@ function frame(now){
  var q=(t%4)/4,b=q<.375?.5-.5*Math.cos(Math.PI*q/.375):.5+.5*Math.cos(Math.PI*(q-.375)/.625);
  lung(b)}
 requestAnimationFrame(frame);
+function vis(m){for(var o=m;o;o=o.parent)if(o.visible===false)return false;return true}
+function movable(){if(!cls)return false;var a=cls.v.concat(cls.a,cls.o,cls.l);for(var i=0;i<a.length;i++)if(vis(a[i]))return true;return false}
+window.__plxmv=movable;
+setInterval(function(){if(btn&&btn.isConnected)btn.style.display=movable()?"":"none"},250);
 setInterval(function(){var vp=document.querySelector(".vp");if(!vp)return;if(!btn||!btn.isConnected){btn=document.createElement("button");btn.className="plx-mot";btn.onclick=function(e){e.stopPropagation();on=!on;btn.textContent=on?"⏸ Motion":"▶ Motion"};btn.textContent=on?"⏸ Motion":"▶ Motion";vp.appendChild(btn)}},400);
 window.__plxmot={on:function(v){if(v!==undefined)on=!!v;return on},cls:function(){return cls&&{a:cls.a.length,v:cls.v.length,o:cls.o.length,l:cls.l.length}}};
 })();
