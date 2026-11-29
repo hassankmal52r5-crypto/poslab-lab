@@ -4917,7 +4917,7 @@ window.__plxfit=function(){return{m:meas(),l:X.lc(),bx:X.bxs()}}})();
 // hint line -> selected organ name (Lab)
 (function(){var X=window.__plxP,el=null,orig=null,HINT="Tap any organ, vessel or bone for details, or drag left or right to turn it";
 function find(){if(el&&el.isConnected)return el;el=null;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT);var n;while(n=w.nextNode()){if(n.children.length===0&&(n.textContent===HINT||n.dataset&&n.dataset.pn)){el=n;n.classList.add("plx-hintname");break}}return el}
-setInterval(function(){try{var e=find();if(!e)return;var v=X.iso&&X.iso(),nm=null;if(v&&String(v).indexOf("grp:")!==0){var h=X.info(v);nm=h&&h.n}
+setInterval(function(){try{var e=find();if(!e)return;var v=X.iso&&X.iso(),nm=null;if(!v&&window.__plxcols){var ls=window.__plxcols.st();if(ls&&ls.iso)nm={skel:"Skeleton layer",mus:"Muscles layer",org:"Organs layer"}[ls.iso]||null}if(v&&String(v).indexOf("grp:")!==0){var h=X.info(v);nm=h&&h.n}else if(v){var GN={skull:"Skull",spine:"Spine",chest:"Ribs and sternum",shoulder:"Shoulder girdle",arm:"Arm",hand:"Hands",pelvis:"Pelvis",leg:"Leg",foot:"Feet"};nm=GN[String(v).slice(4)]||String(v).slice(4);var cu=X.cur&&X.cur();if(cu&&cu!==v){try{var hp=X.info(cu);if(hp&&hp.n&&hp.n!==nm)nm=nm+" \u203a "+hp.n}catch(e){}}}
  if(nm){if(!e.dataset.pn){orig=e.textContent}e.dataset.pn="1";if(e.textContent!==nm)e.textContent=nm;e.classList.add("plx-hn-on")}
  else if(e.dataset.pn){delete e.dataset.pn;e.classList.remove("plx-hn-on");if(e.textContent!==HINT&&orig!==null)e.textContent=orig||HINT}}catch(x){}},200)})();
 
@@ -5194,12 +5194,13 @@ function ui(){var xb=document.querySelector(".xbar");if(!xb)return;
  if(c==="lay")can=false;
  wrap.style.display=can?"":"none";
  wrap.querySelector(".xtop span").textContent=c==="org"?"Explode this organ":"Split by layers";
- bB.style.display=(L.length&&iso)?"":"none"}
+ bB.style.display=(L.length&&iso&&c==="lay")?"":"none"}
 ["pointerup","touchend","mouseup","pointercancel","touchcancel"].forEach(function(e){window.addEventListener(e,function(){if(drag||drag2){drag=false;drag2=false;if(window.__ar)window.__ar.t=performance.now();arSet()}},true)});
 setInterval(function(){try{var x=P();if(!x||!x.cur)return;var c=ctxOf(),key=c==="org"?"org:"+x.iso():c;
  if(key!==lastKey){var was=lastKey;lastKey=key;
   if(was.indexOf("org")===0){endOrg()}
   if(rng){if(key.indexOf("org")===0){rng.value=0;val.textContent=0}else if(c==="all"){rng.value=Math.round(q*100);val.textContent=rng.value}}
+  if(was.indexOf("org")===0&&iso&&L.length)L.forEach(function(r){r.m.visible=(r.k===iso)});
   refresh();fit()}
  ui();place();if(active()&&window.__ar)window.__ar.on=false}catch(e){}},300);
 window.__plxcols={slide:function(v){rng.value=v;onSlide()},iso:isolate,back:backCols,st:function(){return{q:q,oq:oq,iso:iso,orgId:orgId,n:L.length,no:O.length,ctx:ctxOf(),on:window.__ar&&window.__ar.on}}}
