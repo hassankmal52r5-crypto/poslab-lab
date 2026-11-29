@@ -4689,7 +4689,7 @@ setInterval(function(){var vp=$(".vp");[fab,pinb].forEach(function(e){if(vp){if(
 /* ---------- 6 images ---------- */
 function imgsGo(id){M={mode:"imgs"};open();pan.style.maxHeight="48vh";var IM=window.PLX_IMGS||{},c=id||curId(),keys=Object.keys(IM);
  var h=hd("🩻 صور أشعة");
- if(!keys.length)h+='<div class="plx-s">لسه مفيش صور أشعة متضافة. هتتضاف بعد ما جينو يوافق عليها ومصدرها يتعرض.</div>';
+ if(!keys.length)h+='<div class="plx-s">مفيش صور اتحملت لسه. سجّل دخول بالكود وسيب التطبيق مفتوح شوية، الصور بتتحمّل لوحدها (محتاجة إنترنت أول مرة)، وبعدين ارجع هنا.</div>';
  else{h+='<select id="plxi">'+selHtml(c)+"</select>";var L=IM[c]||[];if(!L.length)h+='<div class="plx-s">مفيش صورة للجزء ده. الأجزاء اللي ليها صور: '+keys.map(function(k){return'<a href="#" data-a="iopen" data-id="'+k+'" style="color:#9fb0ff">'+esc(nm(k))+"</a>"}).join(" · ")+"</div>";L.forEach(function(x){h+='<div class="plx-note"><img src="'+x.src+'" style="width:100%;border-radius:8px"><br><b>'+esc(x.cap)+'</b><br><small>المصدر: '+esc(x.source)+"</small></div>"})}
  h+='<button class="plx-b" data-a="menu" style="width:100%;margin-top:6px">رجوع</button>';pan.innerHTML=h;var s=$("#plxi");if(s)s.onchange=function(){imgsGo(s.value)}}
 /* ---------- events ---------- */
@@ -4822,4 +4822,9 @@ setInterval(function(){var vp=document.querySelector(".vp");var info=vp&&[].slic
  if(want&&(!btn||!btn.isConnected)){btn=document.createElement("button");btn.className="plx-bimg";btn.textContent="Book image";btn.onclick=function(e){e.stopPropagation();show()};vp.appendChild(btn)}
  if(btn&&btn.isConnected)btn.style.display=want?"":"none";if(!want)close()},300);
 window.__plxbi=function(){return ids()}})();
+
+// radiograph screen data (Lab): chest radiographs from the gate, mapped to the structures they show
+(function(){var RC={"fig-2-18":["PA chest radiograph (A trachea, B apex, C carina, D base, E diaphragm, F costophrenic angle, G hilum)","Fig. 2.18, p. 78"],"fig-2-19":["Key drawing for Figs 2.18: lungs and mediastinum (frontal view)","Fig. 2.19, p. 78"],"fig-2-20":["Lateral chest radiograph","Fig. 2.20, p. 78"],"fig-2-21":["Key drawing for Fig 2.20: medial left lung","Fig. 2.21, p. 78"],"fig-2-31":["Inspiration chest (about 10 posterior ribs above the diaphragm)","Fig. 2.31, p. 82"],"fig-2-32":["Expiration chest (about 8 posterior ribs above the diaphragm)","Fig. 2.32, p. 82"]};
+var RM={lungs:["fig-2-18","fig-2-19","fig-2-20","fig-2-21","fig-2-31","fig-2-32"],heart:["fig-2-18","fig-2-20"],trachea:["fig-2-18","fig-2-19"]};
+Object.defineProperty(window,"PLX_IMGS",{configurable:true,get:function(){var o={},G=window.__gimg||{};Object.keys(RM).forEach(function(k){var L=[];RM[k].forEach(function(i){if(G[i]){var c=RC[i];L.push({src:G[i].d,cap:c[0],source:"Bontrager's Textbook, "+c[1]+". Private study copy, not for sharing."})}});if(L.length)o[k]=L});return o}})})();
 })()}catch(e){console.error("plx",e)}}else if(++n>100)clearInterval(t)},200)})();</script></body></html>
