@@ -4591,7 +4591,8 @@ function plBox(cv,cam,C,S,q,wl){let GL=arguments.length>=6,SX=1,SZ=1;if(GL&&!doc
 vw("body");(function(){var d0=null;document.addEventListener("pointerdown",function(e){d0=[e.clientX,e.clientY]},true);document.addEventListener("click",function(e){var w=window.__wpoly,wl=window.__wl;if(!w||!wl||!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>10)return;var r=w.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,P=w.p,s=0,ok=true;for(var k=0;k<4;k++){var a=P[k],b=P[(k+1)%4],c=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(c!==0){if(s===0)s=c>0?1:-1;else if((c>0?1:-1)!==s)ok=false}}if(ok&&Date.now()>=wl.until){wl.until=Date.now()+60000;wl.tex=null}},true)})();window.__poslab={go:vw,showDetail:Rc,openZoom:uc,byId:$s,studio:sA,showList:QE,openCalc:Nc,openSheet:BE,select:null};})();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script><script>window.__NOFX={"fingers-pa":1,"fingers-obl":1,"fingers-lat":1,"thumb-ap":1,"thumb-lat":1,"hand-obl":1,"wrist-obl":1,"forearm-ap":1,"forearm-lat":1,"elbow-obl-lat":1};</script><script>(function(){var API="https://poslab-gate.jinoposlab.workers.dev";window.__gimg=window.__gimg||{};var n=0,ok=0;function post(p,b){return fetch(API+p,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 function go(){var c=localStorage.getItem("poslabx.gate"),d=localStorage.getItem("poslabx.dev");if(!c||!d)return;post("/imgs",{code:c,dev:d}).then(function(r){if(r.status!=="ok")return;ok=1;r.ids.forEach(function(o){if(window.__gimg[o.id])return;post("/img",{code:c,dev:d,id:o.id}).then(function(j){if(j.status==="ok")window.__gimg[o.id]={d:j.d,p:j.p,b:j.p<1e4?1:0}}).catch(function(){})})}).catch(function(){})}
-var t=setInterval(function(){if(ok||++n>40){clearInterval(t);return}go()},1500);go()})();</script><script>(function(){var n=0,t=setInterval(function(){if(window.__plx&&window.__poslab){clearInterval(t);try{(function(){(function(){
+var t=setInterval(function(){if(ok||++n>40){clearInterval(t);return}go()},1500);go()})();</script><script>(function(){var n=0,t=setInterval(function(){if(window.__plx&&window.__poslab){clearInterval(t);try{(function(){window.__plxP=new Proxy({},{get:function(_,k){return window.__plx&&window.__plx[k]}});
+(function(){
 var X=window.__plx;if(!X||!window.__poslab)return;
 var ST=window.__poslab.studio,LS="poslabx.lab.";
 function ld(k,d){try{var v=localStorage.getItem(LS+k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -4769,7 +4770,7 @@ document.addEventListener("click",function(e){if(Date.now()<blkT){e.stopPropagat
 
 // organ motion (Lab): heart beats, lungs breathe. Simplified, for study only.
 (function(){
-var X=window.__plx;if(!X||!X.org)return;
+var X=window.__plxP;if(!X||!X.org)return;
 var on=true,t0=performance.now(),cls=null,btn=null,was=false;
 function nmOf(id){try{var h=X.info(id);return h&&h.n||""}catch(e){return ""}}
 function classify(){
@@ -4807,7 +4808,7 @@ window.__plxmot={on:function(v){if(v!==undefined)on=!!v;return on},cls:function(
 })();
 
 // selection outline (Lab): selected structure keeps its real colour, a thin white glow shell marks it
-(function(){var X=window.__plx;if(!X||!X.org)return;var cur=null,sh=[];
+(function(){var X=window.__plxP;if(!X||!X.org)return;var cur=null,sh=[];
 function clear(){sh.forEach(function(o){if(o.parent)o.parent.remove(o);o.material.dispose()});sh=[]}
 function build(){clear();var c=X.cur&&X.cur();if(!c)return;var all=[];try{(X.org.all||[]).forEach(function(m){all.push(m)})}catch(e){}
  X.org.list.forEach(function(o){o.meshes.forEach(function(m){all.push(m)})});
@@ -4818,7 +4819,7 @@ setInterval(function(){var c=X.cur&&X.cur();var k=String(c)+"|"+document.querySe
 window.__plxol=function(){return sh.length}})();
 
 // organ book images (Lab): button next to Info, only when the selected organ has a gated image
-(function(){var X=window.__plx;if(!X||!X.org)return;
+(function(){var X=window.__plxP;if(!X||!X.org)return;
 var CAP={"fig-2-22":["Fig. 2.22 Structures within mediastinum (anterior view)","Bontrager's Textbook, Fig. 2.22, p. 79"],"fig-2-23":["Fig. 2.23 Lungs and structures within mediastinum (posterior view)","Bontrager's Textbook, Fig. 2.23, p. 79"],"fig-3-7":["Fig. 3.7 Spleen and accessory organs of digestion: pancreas, liver, gallbladder","Bontrager's Textbook, Fig. 3.7, p. 108"],"fig-14-1":["Fig. 14.1 Urinary system, anterior view","Bontrager's Textbook, Fig. 14.1, p. 526"],"fig-14-3":["Fig. 14.3 Urinary system, lateral view","Bontrager's Textbook, Fig. 14.3, p. 526"],"fig-3-4":["Fig. 3.4 Stomach and small intestine","Bontrager's Textbook, Fig. 3.4, p. 107"],"fig-3-6":["Fig. 3.6 Large intestine","Bontrager's Textbook, Fig. 3.6, p. 107"],"fig-18-4":["Fig. 18.4 Brain (midsagittal section)","Bontrager's Textbook, Fig. 18.4, p. 685"]};
 var MAP={heart:["fig-2-22","fig-2-23"],aorta:["fig-2-22","fig-2-23"],ivc:["fig-2-22","fig-2-23"],trachea:["fig-2-22","fig-2-23"],esophagus:["fig-2-22"],lungs:["fig-2-23"],liver:["fig-3-7","fig-3-6"],gallbladder:["fig-3-7"],pancreas:["fig-3-7"],spleen:["fig-3-7","fig-3-6"],kidneys:["fig-14-1","fig-14-3"],bladder:["fig-14-1","fig-14-3"],stomach:["fig-3-4","fig-3-6"],small:["fig-3-4","fig-3-6"],large:["fig-3-6"],brain:["fig-18-4"],cord:["fig-18-4"]};
 function orgOf(){if(!(X.iso&&X.iso())||String(X.iso()).indexOf("grp:")===0)return null;var c=X.cur&&X.cur();if(!c)return null;c=String(c);var r=null;X.org.list.forEach(function(o){if(o.id===c)r=o.id;else o.meshes.forEach(function(m){if(String(m.userData.sid)===c)r=o.id})});return r}
@@ -4846,7 +4847,7 @@ setInterval(function(){var vp=document.querySelector(".vp");var info=vp&&[].slic
  if(rb&&rb.isConnected)rb.style.display=want?"":"none";if(!want)rclose()},150)})();
 
 // Systems tab (Lab): a third tab with step-by-step body-system guides over the 3D organs
-(function(){var X=window.__plx;if(!X||!X.org)return;
+(function(){var X=window.__plxP;if(!X||!X.org)return;
 function E(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 var SYS=[
 {id:"cv",t:"Circulatory",ar:"الدورة الدموية",ic:"❤",note:"Content follows your Cardiovascular System lecture (4 chambers, 4 valves, great vessels). The 3D heart is ONE piece, so chambers and valves are explained in text, not shown separately.",steps:[
@@ -4877,7 +4878,8 @@ function step(){clearGuide();var S=cur.steps[k];gp=document.createElement("div")
  gp.querySelector(".plx-sgp").onclick=function(){if(k>0){k--;step()}};
  gp.querySelector(".plx-sgm").onclick=function(){clearGuide();openList()};
  gp.querySelector(".plx-sgf").onclick=function(){if(k<cur.steps.length-1){k++;step()}else{clearGuide();openList()}};
- try{X.sel(S.o)}catch(e){}}
+ var my=++seq;try{if(String(X.iso())===String(S.o))X.sel(S.o,true);else X.sel(S.o)}catch(e){}
+ [600,1300,2200].forEach(function(t){setTimeout(function(){if(my!==seq||!gp)return;try{if(!X.iso()||String(X.iso())!==String(S.o))X.sel(S.o);if(X.fit)setTimeout(function(){if(my===seq)X.fit()},250)}catch(e){}},t)})}
 function start(s){cur=s;k=0;closeAll();goBody();setTimeout(function(){ensA();setTimeout(function(){if(tabBtn)tabBtn.classList.add("on");step()},500)},400)}
 function openList(){closeAll();if(tabBtn)tabBtn.classList.add("on");var n=nav();ov=document.createElement("div");ov.className="plx-so";ov.style.bottom=(n?n.offsetHeight:56)+"px";
  var h='<h2>Body systems <small>الأجهزة</small></h2><p>Pick a system. Each one explains its process step by step on the 3D model.</p>';
@@ -4890,7 +4892,7 @@ setInterval(function(){var n=nav();if(!n||(tabBtn&&tabBtn.isConnected))return;ta
 window.__plxsys=function(){return{list:!!ov,guide:!!gp,k:k}}})();
 
 // auto-fit (Lab): refit the glass box and camera whenever the visible structures no longer match the box
-(function(){var X=window.__plx;if(!X||!X.fit)return;var bb=null,last=0,stable=0;
+(function(){var X=window.__plxP;if(!X||!X.fit)return;var bb=null,last=0,stable=0;
 function meas(){var B=window.THREE_Box3;var mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9],n=0;[].concat(X.org.all,X.skel.all,X.mus.all).forEach(function(m){if(!m.visible||!m.geometry)return;var g=m.geometry;if(!g.boundingSphere)g.computeBoundingSphere();m.updateWorldMatrix(true,false);var p=m.getWorldPosition(m.position.clone()),r=g.boundingSphere.radius*m.matrixWorld.getMaxScaleOnAxis();n++;var a=[p.x,p.y,p.z];for(var k=0;k<3;k++){mn[k]=Math.min(mn[k],a[k]-r);mx[k]=Math.max(mx[k],a[k]+r)}});if(!n)return null;return{c:[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],r:Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])/2}}
 setInterval(function(){try{if(!X.iso())return;var m=meas();if(!m)return;var l=X.lc(),bx=X.bxs()||1;var dc=Math.hypot(m.c[0]-l[0],m.c[1]-l[1],m.c[2]-l[2]);var need=bx/1.02;
  var bad=dc>0.12*m.r||m.r>need*1.15||m.r<need*0.55;
