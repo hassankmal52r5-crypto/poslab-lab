@@ -4747,16 +4747,26 @@ function classify(){
  var a=[],v=[],o=[];h.meshes.forEach(function(m){var n=nmOf(m.userData.sid);if(/atri/i.test(n))a.push(m);else if(/ventric/i.test(n)||m.userData.sid==="heart")v.push(m);else o.push(m)});
  return{a:a,v:v,o:o,l:(X.org.list.filter(function(o){return o.id==="lungs"})[0]||{meshes:[]}).meshes}}
 function sc(arr,k){for(var i=0;i<arr.length;i++)arr[i].scale.set(k,k,k)}
+
+var HB=null;
+function prep(){var m=cls.v[0]||cls.a[0];if(!m||!m.geometry)return;var g=m.geometry=m.geometry.clone(),P=g.attributes.position,n=P.count,base=new Float32Array(P.array),y0=1e9,y1=-1e9,cx=0,cy=0,cz=0;
+ for(var i=0;i<n;i++){var y=base[i*3+1];if(y<y0)y0=y;if(y>y1)y1=y;cx+=base[i*3];cy+=y;cz+=base[i*3+2]}
+ var w=new Float32Array(n);for(var i=0;i<n;i++){var u=(base[i*3+1]-y0)/(y1-y0||1),k=(u-.5)/.2;k=Math.max(0,Math.min(1,k+.5));w[i]=k*k*(3-2*k)}
+ HB={m:m,P:P,base:base,w:w,c:[cx/n,cy/n,cz/n]}}
+function beat(a,v){if(!HB)prep();if(!HB)return;var P=HB.P,A=P.array,B=HB.base,W=HB.w,c=HB.c,n=P.count;
+ for(var i=0;i<n;i++){var k=1+.07*v*(1-W[i])+.05*a*W[i];A[i*3]=c[0]+(B[i*3]-c[0])*k;A[i*3+1]=c[1]+(B[i*3+1]-c[1])*k;A[i*3+2]=c[2]+(B[i*3+2]-c[2])*k}P.needsUpdate=true}
+function unbeat(){if(!HB)return;HB.P.array.set(HB.base);HB.P.needsUpdate=true}
+function lung(b){for(var i=0;i<cls.l.length;i++){var m=cls.l[i];m.scale.set(1+.035*b,1+.08*b,1+.06*b)}}
 function frame(now){
  requestAnimationFrame(frame);
  if(!cls)cls=classify();if(!cls)return;
  var vis=document.querySelector(".vp canvas.gl");if(!vis)return;
- if(!on){if(was){sc(cls.a,1);sc(cls.v,1);sc(cls.o,1);sc(cls.l,1);was=false}return}
+ if(!on){if(was){unbeat();sc(cls.o,1);sc(cls.l,1);was=false}return}
  was=true;var t=(now-t0)/1000,p=(t%.83)/.83;
  var a=p<.12?Math.sin(Math.PI*p/.12):0,v=(p>=.12&&p<.45)?Math.sin(Math.PI*(p-.12)/.33):0;
- sc(cls.a,1+.05*a);sc(cls.v,1+.07*v);sc(cls.o,1+.012*v);
+ beat(a,v);sc(cls.o,1+.012*v);
  var q=(t%4)/4,b=q<.375?.5-.5*Math.cos(Math.PI*q/.375):.5+.5*Math.cos(Math.PI*(q-.375)/.625);
- sc(cls.l,1+.06*b)}
+ lung(b)}
 requestAnimationFrame(frame);
 setInterval(function(){var vp=document.querySelector(".vp");if(!vp)return;if(!btn||!btn.isConnected){btn=document.createElement("button");btn.className="plx-mot";btn.onclick=function(e){e.stopPropagation();on=!on;btn.textContent=on?"⏸ Motion":"▶ Motion"};btn.textContent=on?"⏸ Motion":"▶ Motion";vp.appendChild(btn)}},400);
 window.__plxmot={on:function(v){if(v!==undefined)on=!!v;return on},cls:function(){return cls&&{a:cls.a.length,v:cls.v.length,o:cls.o.length,l:cls.l.length}}};
