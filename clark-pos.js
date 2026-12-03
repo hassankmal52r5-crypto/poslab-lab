@@ -24,7 +24,7 @@ window.__CL=function(X){
  });
  window.__CLN=added.length;window.__CLIE=ie;if(window.__CLI)window.__CLI();
 };
-window.__CLI=function(){var m=window.__CLIMG,ie=window.__CLIE;if(!m||!ie)return;Object.keys(m).forEach(function(k){ie[k]={d:m[k][0],p:m[k][1]}});};
+window.__CLI=function(){var m=window.__CLIMG,ie=window.__CLIE;if(!m||!ie)return;Object.keys(m).forEach(function(k){ie[k]={d:m[k][0],p:m[k][1],b:m[k][2]||0}});};
 window.addEventListener('load',function(){setTimeout(function(){var e=document.createElement('script');e.src='clark-img.js';e.async=true;document.head.appendChild(e);},1500);window.__CLARK=window.__CLARK||{};Object.keys(window.__CLX).forEach(function(k){window.__CLARK[k]=1;if(window.__NOFX)delete window.__NOFX[k];if(window.__BONT)delete window.__BONT[k];});});
 })();
 
