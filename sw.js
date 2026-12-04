@@ -1,6 +1,8 @@
-const V="plabx-v85";
+const V="plabx-v86";
 const ASSETS=["./","./index.html","./clark-pos.js","./clark-img.js","./clark-ph.js","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:"reload"})))).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&n.startsWith("plabx-")).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{ if(e.request.method!=="GET") return; const u=new URL(e.request.url); if(u.origin!==location.origin) return;
- e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{ if(res&&res.ok){ const cp=res.clone(); caches.open(V).then(c=>c.put(e.request,cp)); } return res; }).catch(()=>e.request.mode==="navigate"?caches.match("./index.html"):Response.error())));});
+ e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{ if(res&&res.ok){ const cp=res.clone(); caches.open(V).then(c=>c.put(e.request,cp)); } return res; }).catch(()=>e.request.mode==="navigate"?caches.match("./index.html"):Response.error())).then(res=>inj(res,e.request)));});
+
+function inj(res,req){if(!res||!res.ok||req.mode!=="navigate")return Promise.resolve(res);var ct=res.headers.get("content-type")||"";if(ct.indexOf("text/html")<0)return Promise.resolve(res);return res.text().then(function(t){if(t.indexOf("hk-credit")<0){var c='<div id="hk-credit" style="position:fixed;bottom:3px;left:0;right:0;text-align:center;font-size:10px;font-family:system-ui,sans-serif;opacity:.45;pointer-events:none;z-index:99999;direction:ltr;line-height:1.4">Designed by R.t:Hassan kmal</div>',i=t.lastIndexOf("</body>");t=i<0?t+c:t.slice(0,i)+c+t.slice(i)}return new Response(t,{status:res.status,statusText:res.statusText,headers:{"content-type":ct}})})}
