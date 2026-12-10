@@ -5488,13 +5488,10 @@ function row(){
  b.onclick=function(){var s=document.getElementById("sheet");if(s)s.classList.remove("open");openUnlock()};
  body.appendChild(b);
 }
-function mount(){
- var info=document.getElementById("info");
- if(!info||info.__plcw)return true;
- info.__plcw=1;
- var orig=info.onclick;
- info.onclick=function(e){orig&&orig.call(this,e);setTimeout(row,60);setTimeout(row,300)};
- return true;
-}
-var n=0,t=setInterval(function(){if(mount()||++n>240)clearInterval(t)},500);
+/* arm the Access codes row without depending on the About button's identity or render timing */
+document.addEventListener("click",function(e){
+ var t=e.target;
+ while(t&&t.nodeType===1){if(t.id==="info"){setTimeout(row,80);setTimeout(row,400);setTimeout(row,1200);return}t=t.parentElement}
+},true);
+var ar=0,ai=setInterval(function(){row();if(++ar>300)clearInterval(ai)},1000);
 })();</script></body></html>
